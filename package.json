@@ -1,0 +1,51 @@
+{
+  "name": "keyscope",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first dashboard for authorized public API credential curation and OpenAI-compatible endpoint checks.",
+  "scripts": {
+    "dev": "concurrently -k -n WEB,API -c cyan,green \"vite\" \"tsx watch server/index.ts\"",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "start": "node dist/server/server/index.js",
+    "check": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "cheerio": "latest",
+    "debug": "^4.4.3",
+    "express": "latest",
+    "helmet": "latest",
+    "http-proxy-agent": "^9.1.0",
+    "https-proxy-agent": "^9.1.0",
+    "ipaddr.js": "latest",
+    "lucide-react": "latest",
+    "node-fetch": "^3.3.2",
+    "p-limit": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "socks-proxy-agent": "^10.1.0",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "latest",
+    "@testing-library/react": "latest",
+    "@types/debug": "^4.1.13",
+    "@types/express": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "concurrently": "latest",
+    "jsdom": "latest",
+    "supertest": "latest",
+    "tsx": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest"
+  }
+}

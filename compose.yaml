@@ -1,0 +1,46 @@
+services:
+  keyscope:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: keyscope:local
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${KEYSCOPE_PORT:-8787}:${KEYSCOPE_PORT:-8787}"
+    environment:
+      PORT: "${KEYSCOPE_PORT:-8787}"
+      KEYSCOPE_DATA_DIR: /app/.data
+      KEYSCOPE_MASTER_KEY: "${KEYSCOPE_MASTER_KEY:-}"
+      ALLOW_PRIVATE_TARGETS: "${ALLOW_PRIVATE_TARGETS:-false}"
+      ALLOW_HTTP_TARGETS: "${ALLOW_HTTP_TARGETS:-false}"
+      PROBE_TIMEOUT_MS: "${PROBE_TIMEOUT_MS:-12000}"
+      CRAWL_TIMEOUT_MS: "${CRAWL_TIMEOUT_MS:-15000}"
+      MAX_PROBE_CONCURRENCY: "${MAX_PROBE_CONCURRENCY:-3}"
+      CRAWL_MAX_BYTES: "${CRAWL_MAX_BYTES:-1048576}"
+      PROBE_MAX_BYTES: "${PROBE_MAX_BYTES:-2097152}"
+      CRAWL_MIN_INTERVAL_MS: "${CRAWL_MIN_INTERVAL_MS:-1000}"
+      MAX_REDIRECTS: "${MAX_REDIRECTS:-3}"
+    volumes:
+      - keyscope_data:/app/.data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + process.env.PORT + '/api/health').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1));"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  keyscope_data:

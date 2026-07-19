@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "declaration": "KEYSCOPE_PUBLIC",
+  "entries": [
+    {
+      "name": "Manifest fixture alpha",
+      "baseUrl": "https://api.example.invalid/v1",
+      "apiKey": "sk-keyscope-fixture-manifest-alpha-NOT-REAL-000000",
+      "authorization": "Explicitly donated for KeyScope compatibility testing only"
+    },
+    {
+      "name": "Manifest fixture beta",
+      "baseUrl": "https://gateway.example.invalid/openai/v1/",
+      "apiKey": "sk-keyscope-fixture-manifest-beta-NOT-REAL-0000000",
+      "authorization": "Explicitly donated for KeyScope compatibility testing only"
+    }
+  ]
+}

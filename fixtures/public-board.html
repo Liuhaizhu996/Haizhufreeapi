@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>KeyScope public board fixture</title>
+  </head>
+  <body>
+    <main>
+      <article id="ordinary-post">
+        <h2>普通讨论帖（必须忽略）</h2>
+        <p>
+          下面只是测试字符串，没有明确捐赠声明：
+          <code>sk-ordinary-fixture-IGNORE-ME-NOT-REAL-000000000000</code>
+        </p>
+        <p>即使长得像 API key，KeyScope 也不得采集。</p>
+      </article>
+
+      <article id="authorized-post">
+        <h2>明确授权给 KeyScope 的测试凭据</h2>
+        <pre>
+KEYSCOPE_PUBLIC
+{
+  "name": "Forum fixture alpha",
+  "baseUrl": "https://api.example.invalid/v1",
+  "apiKey": "sk-keyscope-fixture-alpha-NOT-REAL-000000000000",
+  "authorization": "Explicitly donated for KeyScope compatibility testing only"
+}
+        </pre>
+      </article>
+
+      <article id="lookalike-post">
+        <h2>不完整声明（必须忽略）</h2>
+        <p>KEYSCOPE_PUBLIC 只是被提到，不跟随合法 JSON 对象。</p>
+        <code>sk-lookalike-fixture-IGNORE-ME-NOT-REAL-000000000000</code>
+      </article>
+    </main>
+  </body>
+</html>
