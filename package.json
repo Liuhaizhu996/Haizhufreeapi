@@ -5,10 +5,15 @@
   "type": "module",
   "description": "Local-first dashboard for authorized public API credential curation and OpenAI-compatible endpoint checks.",
   "scripts": {
+    "predev": "node scripts/require-node22.mjs",
     "dev": "concurrently -k -n WEB,API -c cyan,green \"vite\" \"tsx watch server/index.ts\"",
+    "prebuild": "node scripts/require-node22.mjs",
     "build": "vite build && tsc -p tsconfig.server.json",
+    "prestart": "node scripts/require-node22.mjs",
     "start": "node dist/server/server/index.js",
+    "precheck": "node scripts/require-node22.mjs",
     "check": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "pretest": "node scripts/require-node22.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

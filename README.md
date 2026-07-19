@@ -66,6 +66,16 @@ URL 安全校验 ──► 读取内容 ──► 只解析 KEYSCOPE_PUBLIC
 
 要求 Node.js 22 或更高版本。
 
+Linux/VPS 推荐先确认版本；如果当前还是 Node 18，先切到 Node 22 再安装依赖：
+
+```bash
+node -v
+nvm install 22
+nvm use 22
+node -v
+npm ci
+```
+
 ```powershell
 npm install
 Copy-Item .env.example .env
